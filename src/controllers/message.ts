@@ -22,6 +22,7 @@ export const createMessageController = () => {
     async (c) => {
       const payload = c.req.valid("json");
       const isExist = whatsapp.getSession(payload.session);
+      console.log(isExist);
       if (!isExist) {
         throw new HTTPException(400, {
           message: "Session does not exist",
@@ -170,11 +171,14 @@ export const createMessageController = () => {
 
       const session = payload.session;
       const isExist = whatsapp.getSession(session);
+
+      console.log(isExist);
       if (!isExist) {
         throw new HTTPException(400, {
           message: "Session does not exist",
         });
       }
+
 
       const results: any[] = [];
 
